@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <record id="action_server_consolidate_picking" model="ir.actions.server">
+            <field name="name">Crear Albarán</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+if records:
+    action = records.action_consolidate_picking()
+    if action:
+        action.update({'active_ids': records.ids})
+            </field>
+        </record>
+
+        <record id="view_sales_order_filter_inherit_alcalink" model="ir.ui.view">
+            <field name="name">sale.order.list.select.inherit.alcalink</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                    <separator/>
+                    <filter string="Entrega: Completo" 
+                            name="filter_delivery_full" 
+                            domain="[('delivery_status', '=', 'full')]"/>
+                    <filter string="Entrega: Pendiente" 
+                            name="filter_delivery_pending" 
+                            domain="[('delivery_status', '=', 'pending')]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_sale_tree_inherit_alcalink" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit.alcalink</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_tree"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//field[@name='invoice_status']" position="before">
+                    
+                    <field name="delivery_status" 
+                           widget="badge" 
+                           decoration-success="delivery_status == 'full'"
+                           decoration-warning="delivery_status == 'pending'"
+                           optional="show"/>
+                           
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_order_form_inherit_line_number" model="ir.ui.view">
+            <field name="name">sale.order.form.line.number</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//field[@name='order_line']/list//field[@name='product_id']" position="before">
+                    <field name="line_number" readonly="1" force_save="1" width="30px"/>
+                </xpath>
+                
+            </field>
+        </record>
+
+    </data>
+</odoo>

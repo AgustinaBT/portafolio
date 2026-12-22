@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_delivery_document_inherit_consolidation" inherit_id="stock.report_delivery_document">
+            
+            <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+                <attribute name="t-call">{{ 'web.basic_layout' if (o.delivery_format_id and o.delivery_format_id.layout_type == 'pre_printed') else 'web.external_layout' }}</attribute>
+            </xpath>
+
+            <xpath expr="//div[@class='page']/h2" position="after">
+                
+                <t t-if="o.sale_order_ids">
+                    <br/> 
+                    <t t-foreach="o.sale_order_ids.sorted(key=lambda r: r.date_order)" t-as="order">
+                        
+                        <div class="mt-3 mb-1" style="border-bottom: 2px solid #000; padding-bottom: 2px;">
+                            <strong style="font-size: 14px;">
+                                <span t-field="order.name"/>
+                            </strong>
+                            <span class="mx-2">-</span>
+                            <span t-field="order.date_order" t-options='{"widget": "date"}'/>
+                            
+                            <t t-if="order.client_order_ref">
+                                <span class="mx-2">-</span>
+                                <span style="color: #555;">Ref: <span t-field="order.client_order_ref"/></span>
+                            </t>
+                        </div>
+
+                        <table class="table table-sm table-borderless mb-3">
+                            <thead style="border-bottom: 1px solid #ddd;">
+                                <tr style="font-size: 12px; color: #666;">
+                                    <th width="50%">Producto</th>
+                                    <th width="10%" class="text-right">Demanda</th>
+                                    <th width="10%" class="text-right">Entregado</th>
+                                    
+                                    <th t-if="o.delivery_format_id and o.delivery_format_id.price_type == 'valued'" width="15%" class="text-right">P. Unit</th>
+                                    <th t-if="o.delivery_format_id and o.delivery_format_id.price_type == 'valued'" width="15%" class="text-right">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.move_ids.filtered(lambda m: m.sale_line_id.order_id.id == order.id)" t-as="move">
+                                    <td>
+                                        <t t-if="move.picking_line_number">
+                                            <strong t-esc="move.picking_line_number"/> - 
+                                        </t>
+                                        <span t-field="move.product_id.display_name"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="move.product_uom_qty"/> <span t-field="move.product_uom"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="move.quantity"/> <span t-field="move.product_uom"/>
+                                    </td>
+
+                                    <td t-if="o.delivery_format_id and o.delivery_format_id.price_type == 'valued'" class="text-right">
+                                        <span t-field="move.sale_line_id.price_unit" 
+                                              t-options='{"widget": "monetary", "display_currency": order.currency_id}'/>
+                                    </td>
+                                    <td t-if="o.delivery_format_id and o.delivery_format_id.price_type == 'valued'" class="text-right">
+                                        <span t-esc="move.sale_line_id.price_unit * move.quantity" 
+                                              t-options='{"widget": "monetary", "display_currency": order.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                    
+                    <div class="mt-4 pt-2 text-right" style="border-top: 1px solid #000;">
+                        <strong>Total Pedidos Consolidados: <span t-esc="len(o.sale_order_ids)"/></strong>
+                        
+                        <t t-if="o.delivery_format_id and o.delivery_format_id.price_type == 'valued'">
+                            <br/>
+                            <strong style="font-size: 1.2em;">
+                                Total Valorado: 
+                                <span t-esc="sum(m.sale_line_id.price_unit * m.quantity for m in o.move_ids if m.sale_line_id)"
+                                      t-options='{"widget": "monetary", "display_currency": o.partner_id.currency_id}'/>
+                            </strong>
+                        </t>
+                    </div>
+                </t>
+            </xpath>
+
+            <xpath expr="//table[@name='stock_move_table']" position="attributes">
+                <attribute name="t-if">not o.sale_order_ids</attribute>
+            </xpath>
+
+            <xpath expr="//table[@name='stock_move_line_table']" position="attributes">
+                <attribute name="t-if">not o.sale_order_ids</attribute>
+            </xpath>
+
+        </template>
+    </data>
+</odoo>

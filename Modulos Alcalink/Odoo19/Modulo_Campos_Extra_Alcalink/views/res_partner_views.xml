@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_alcalink_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.alcalink.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Campos Extra" name="alcalink_extra_page">
+                    <group>
+                        <group string="Datos Generales y Tienda">
+                            <field name="other_address"/>
+                            <field name="advertisement"/> <field name="shop_source"/>
+                            <field name="presta_id"/>
+                            <field name="new_account_purchase"/>
+                            <field name="cif_record"/>
+                            <field name="record_owner"/>
+                        </group>
+
+                        <group string="Métricas, Fechas y Rankings">
+                            <field name="customer_start_date"/>
+                            <field name="last_order_date"/>
+                            <field name="used_at"/> <field name="new_buyer_id"/>
+                            <field name="total_euros_ordered"/>
+                            <field name="total_numbers_ordered"/>
+                            <field name="order_tranche"/>
+                            <field name="global_ranking"/>
+                            <field name="my_ranking"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Marketing y Campañas">
+                            <field name="campaign_name"/>
+                            <field name="campaign_result"/>
+                            <field name="categorization_status"/>
+                            <field name="interests_pp"/>
+                            <field name="catalog_sent"/>
+                        </group>
+                        
+                        <group string="Detalles Adicionales">
+                            <field name="formatted_description"/> <field name="employee_count_text"/>
+                            <field name="similar_name"/>
+                            <field name="owner_key"/>
+                            <field name="record_key"/>
+                        </group>
+                    </group>
+
+                    <separator string="Telemarketing" colspan="2"/>
+                    <group>
+                        <group>
+                            <field name="tm_phone_1"/>
+                            <field name="tm_phone_2"/>
+                            <field name="tm_phone_3"/>
+                            <field name="tm_phone_4"/>
+                        </group>
+                        <group>
+                            <field name="tm_email_1"/>
+                            <field name="tm_email_2"/>
+                            <field name="tm_email_3"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

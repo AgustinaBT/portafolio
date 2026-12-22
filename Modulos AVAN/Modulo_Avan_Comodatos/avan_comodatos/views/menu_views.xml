@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id=\"menu_avan_comodato_root\" 
+                  name=\"Comodatos\" 
+                  web_icon=\"avan_comodatos,static/description/icon.png\" 
+                  sequence=\"25\"/>
+
+        <menuitem id=\"menu_avan_comodato_operations\" 
+                  name=\"Operaciones\" 
+                  parent=\"menu_avan_comodato_root\" 
+                  sequence=\"10\"/>
+
+        <menuitem id=\"menu_avan_comodato_list\" 
+                  name=\"Contratos de Comodato\" 
+                  parent=\"menu_avan_comodato_operations\" 
+                  action=\"action_avan_comodato\" 
+                  sequence=\"10\"/>
+    </data>
+</odoo>

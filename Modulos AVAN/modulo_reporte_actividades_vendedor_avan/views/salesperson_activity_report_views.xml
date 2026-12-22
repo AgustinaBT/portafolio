@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Pivot View (Tabla Dinámica) -->
+        <record id="view_salesperson_activity_report_pivot" model="ir.ui.view">
+            <field name="name">salesperson.activity.report.pivot</field>
+            <field name="model">salesperson.activity.report</field>
+            <field name="arch" type="xml">
+                <pivot string="Actividades por Vendedor" sample="1">
+                    <!-- Default groupings -->
+                    <field name="user_id" type="row"/>
+                    <field name="activity_type" type="col"/>
+                    <!-- Measures -->
+                    <field name="lead_count" type="measure"/>
+                    <field name="call_count" type="measure"/>
+                    <field name="meeting_count" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Graph View (Gráficos) -->
+        <record id="view_salesperson_activity_report_graph" model="ir.ui.view">
+            <field name="name">salesperson.activity.report.graph</field>
+            <field name="model">salesperson.activity.report</field>
+            <field name="arch" type="xml">
+                <graph string="Actividades por Vendedor" type="bar" stacked="True" sample="1">
+                    <field name="user_id"/>
+                    <field name="call_count" type="measure"/>
+                    <field name="meeting_count" type="measure"/>
+                    <field name="lead_count" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Search View (Búsqueda y Filtros) -->
+        <record id="view_salesperson_activity_report_search" model="ir.ui.view">
+            <field name="name">salesperson.activity.report.search</field>
+            <field name="model">salesperson.activity.report</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="user_id"/>
+                    <field name="activity_type"/>
+                    <field name="date"/>
+                    
+                    <separator/>
+                    <filter string="Leads" name="filter_leads" domain="[('activity_type', '=', 'lead')]"/>
+                    <filter string="Visitas" name="filter_meetings" domain="[('activity_type', '=', 'meeting')]"/>
+                    <filter string="Llamadas" name="filter_calls" domain="['|', ('activity_type', '=', 'call_scheduled'), ('activity_type', '=', 'call_done')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Definition -->
+        <record id="action_salesperson_activity_report" model="ir.actions.act_window">
+            <field name="name">Actividades por Vendedor</field>
+            <field name="res_model">salesperson.activity.report</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="search_view_id" ref="view_salesperson_activity_report_search"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Reporte consolidado de actividades comerciales.
+                </p>
+                <p>
+                    Visualiza y compara de forma rápida el rendimiento de tu equipo comercial en base a leads asignados, visitas registradas en el calendario y llamadas realizadas o planificadas.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Item inside CRM -> Reporting (crm.crm_menu_report) -->
+        <menuitem id="menu_salesperson_activity_report_crm"
+                  name="Actividades de Vendedores"
+                  parent="crm.crm_menu_report"
+                  action="action_salesperson_activity_report"
+                  sequence="25"/>
+    </data>
+</odoo>

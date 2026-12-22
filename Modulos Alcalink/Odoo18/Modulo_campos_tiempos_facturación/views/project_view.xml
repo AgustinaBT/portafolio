@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="project_form_view_inherit_custom_fields" model="ir.ui.view">
+            <field name="name">project.project.form.inherit.custom.stats.table</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('oe_title')]" position="after">
+                    <div name="custom_metrics_wrapper" class="mt-4">
+
+                        <div style="font-size: 14px; font-weight: bold; text-transform: uppercase; color: #000000;">
+                            Métricas de Facturación Este Mes
+                        </div>
+                        <hr style="width: 10%; margin-top: 2px; margin-bottom: 5px; border-top: 2px solid #ddd;"/>
+                        
+                        <table style="width: 70%;">
+                            <tr>
+                                <td style="padding-right: 5px;"><label for="monto_facturado_mes" class="fw-bold"/></td>
+                                <td style="width: 30%; padding-right: 5px;"><field name="monto_facturado_mes" nolabel="1"/></td>
+                                
+                                <td style="padding-right: 5px;"><label for="valor_hora" class="fw-bold"/></td>
+                                <td style="width: 35%;"><field name="valor_hora" nolabel="1"/></td>
+                            </tr>
+                        </table>
+
+                        <div style="font-size: 14px; font-weight: bold; text-transform: uppercase; color: #000000;" class="mt-4">
+                            Métricas de Tiempos Este Mes
+                        </div>
+                        <hr style="width: 10%; margin-top: 2px; margin-bottom:5px; border-top: 2px solid #ddd;"/>
+
+                        <table style="width: 80%;">
+                            <tr>
+                                <td style="padding-right: 5px;"><label for="horas_disponibles_mes" class="fw-bold"/></td>
+                                <td style="width: 20%; padding-right: 5px;"><field name="horas_disponibles_mes" nolabel="1"/></td>
+
+                                <td style="padding-right: 5px;"><label for="tiempo_imputado_mes" class="fw-bold"/></td>
+                                <td style="width: 20%; padding-right: 5px;"><field name="tiempo_imputado_mes" nolabel="1"/></td>
+
+                                <td style="padding-right: 5px;"><label for="horas_restantes" class="fw-bold"/></td>
+                                <td style="width: 20%;"><field name="horas_restantes" nolabel="1"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <hr/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="project_form_view_add_cover_image" model="ir.ui.view">
+            <field name="name">project.project.form.add.cover.image</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@class='oe_title']" position="before">
+                    <div style="float: right; margin-left: 15px; max-width: 150px; max-height: 150px;">
+                        <field name="imagen_portada" widget="image" style="max-width: 100%; height: auto;"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

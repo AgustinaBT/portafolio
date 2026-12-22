@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_saleorder_document_inherit_starter_kit" inherit_id="sale.report_saleorder_document">
+            <!-- Style description span for starter kit lines (indentation, italic, muted) -->
+            <xpath expr="//span[@t-field='line.name']" position="attributes">
+                <attribute name="t-attf-class">{{ 'text-muted fst-italic ps-4 d-inline-block' if line.is_starter_kit_line else '' }}</attribute>
+            </xpath>
+
+            <!-- Style quantity span for starter kit lines -->
+            <xpath expr="//span[@t-field='line.product_uom_qty']" position="attributes">
+                <attribute name="t-attf-class">{{ 'text-muted fst-italic' if line.is_starter_kit_line else '' }}</attribute>
+            </xpath>
+
+            <!-- Hide unit price value and show 'Incluido' instead -->
+            <xpath expr="//span[@t-field='line.price_unit']" position="attributes">
+                <attribute name="t-if">not line.is_starter_kit_line</attribute>
+            </xpath>
+            <xpath expr="//span[@t-field='line.price_unit']" position="after">
+                <span t-if="line.is_starter_kit_line" class="text-muted fst-italic">Incluido</span>
+            </xpath>
+
+            <!-- Hide subtotal value and show a dash (-) instead -->
+            <xpath expr="//span[@t-field='line.price_subtotal']" position="attributes">
+                <attribute name="t-if">not line.is_starter_kit_line</attribute>
+            </xpath>
+            <xpath expr="//span[@t-field='line.price_subtotal']" position="after">
+                <span t-if="line.is_starter_kit_line" class="text-muted fst-italic">-</span>
+            </xpath>
+
+            <!-- Hide taxes for starter kit lines and show a dash (-) instead -->
+            <xpath expr="//span[@t-field='line.price_subtotal']/ancestor::td/preceding-sibling::td[1]" position="attributes">
+                <attribute name="t-attf-style">{{ 'font-size: 0px;' if line.is_starter_kit_line else '' }}</attribute>
+            </xpath>
+            <xpath expr="//span[@t-field='line.price_subtotal']/ancestor::td/preceding-sibling::td[1]" position="inside">
+                <span t-if="line.is_starter_kit_line" class="text-muted fst-italic" style="font-size: 14px;">-</span>
+            </xpath>
+        </template>
+    </data>
+</odoo>

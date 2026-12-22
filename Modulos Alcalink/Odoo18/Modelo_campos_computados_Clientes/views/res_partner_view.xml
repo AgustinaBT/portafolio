@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_partner_form_view_inherit_alcalink" model="ir.ui.view">
+            <field name="name">res.partner.form.computed.inherit.custom</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//notebook" position="inside">
+                    
+                    <page name="custom_computed_tab" string="Campos Computados">
+                        
+                        <group>
+                            <group string="Información Computada (Custom)">
+                                
+                                <field name="custom_last_invoice_date" readonly="1"/>
+                                
+                                <field name="company_currency_id" invisible="1"/>
+
+                                <field name="custom_total_spent" readonly="1" widget="monetary"/>
+                                
+                                <field name="custom_total_spent_current_year" readonly="1" widget="monetary"/>
+
+                                <field name="custom_undelivered_value" readonly="1" widget="monetary"/>
+
+                            </group>
+                            <group>
+                                </group>
+                        </group>
+                    </page>
+                </xpath>
+                
+            </field>
+        </record>
+    </data>
+</odoo>

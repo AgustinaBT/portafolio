@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_deposit" model="ir.ui.view">
+        <field name="name">product.template.form.deposit.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-block">
+                    <field name="es_segunda_mano"/>
+                    <label for="es_segunda_mano"/>
+                </span>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Depósito / Venta" 
+                      name="deposit_info" 
+                      invisible="not es_segunda_mano">
+                    <group>
+                        <group string="Contrato y Tiempos">
+                            <field name="fecha_deposito" required="es_segunda_mano"/> 
+                            <field name="estado_amortizacion" widget="badge" 
+                                   decoration-success="estado_amortizacion == '0_12'"
+                                   decoration-info="estado_amortizacion == '12_18'"
+                                   decoration-warning="estado_amortizacion == '18_24'"
+                                   decoration-danger="estado_amortizacion == 'expired'"/>
+                        </group>
+                        <group string="Valoración Económica">
+                            <field name="tasacion_inicial" widget="monetary" required="es_segunda_mano"/>
+                            
+                            <div class="o_td_label">
+                                <label for="coste_actual_proveedor" string="Coste Actual (Automático)" style="font-weight:bold;"/>
+                            </div>
+                            <field name="coste_actual_proveedor" widget="monetary" decoration-bf="1"/>
+                        </group>
+                        
+                        <group string="Estado y Liquidación" colspan="2">
+                            <field name="estado_venta" widget="statusbar"/>
+                            <field name="penalizacion_venta" readonly="1"/>
+                            <field name="factura_venta_id" readonly="1" invisible="not factura_venta_id"/>
+                            <field name="liquidacion_id" readonly="1" invisible="not liquidacion_id"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        * Módulo activo. El cálculo se ejecuta automáticamente cada noche o al vender el producto.
+                    </p>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

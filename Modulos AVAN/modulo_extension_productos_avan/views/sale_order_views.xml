@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_inherit_starter_kit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.starter.kit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Style the tree row to be muted and italicized if it is a starter kit line -->
+                <xpath expr="//field[@name='order_line']/list" position="attributes">
+                    <attribute name="decoration-muted">is_starter_kit_line</attribute>
+                    <attribute name="decoration-it">is_starter_kit_line</attribute>
+                </xpath>
+
+                <!-- Inject hidden fields for starter kit line flags and logic inside the tree view -->
+                <xpath expr="//field[@name='order_line']/list//field[@name='product_id']" position="before">
+                    <field name="is_starter_kit_line" column_invisible="True"/>
+                    <field name="parent_line_id" column_invisible="True"/>
+                </xpath>
+
+                <!-- Make product_id, product_uom_qty, and price_unit readonly dynamically for kit lines -->
+                <xpath expr="//field[@name='order_line']/list//field[@name='product_id']" position="attributes">
+                    <attribute name="readonly">is_starter_kit_line</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/list//field[@name='product_uom_qty']" position="attributes">
+                    <attribute name="readonly">is_starter_kit_line</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">is_starter_kit_line</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

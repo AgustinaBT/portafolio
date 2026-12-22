@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_view_form_alcalink" model="ir.ui.view">
+        <field name="name">project.task.form.alcalink</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//notebook" position="inside">
+                <page string="Antiguo CRM" name="alcalink_legacy_task">
+                    <group>
+                        <group string="Identificación y Claves">
+                            <field name="subject_legacy"/>
+                            <field name="key_legacy"/>
+                            <field name="k_action4"/>
+                            <field name="k_recurparent"/>
+                            <field name="k_company"/>
+                            <field name="company_legacy"/>
+                        </group>
+                        
+                        <group string="Fechas Principales">
+                            <field name="date_start_legacy"/>
+                            <field name="date_end_legacy"/>
+                            <field name="date_due_legacy"/>
+                            <field name="created_at_legacy"/>
+                            <field name="modified_at_legacy"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Detalles y Usuarios">
+                            <field name="owner_legacy"/>
+                            <field name="owner_key"/>
+                            <field name="modified_by_legacy"/>
+                            <field name="fullusers"/>
+                            <field name="users_legacy"/>
+                            <field name="urgency_legacy"/>
+                            <field name="duration_text"/>
+                        </group>
+
+                        <group string="Control y Otros">
+                            <field name="is_done_legacy"/>
+                            <field name="done_at_legacy"/>
+                            <field name="used_at"/>
+                            <field name="formatted_description"/>
+                            <field name="recurdef"/>
+                            <field name="recurdef2"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Fechas de Control (Change)">
+                        <group>
+                            <field name="d_change4"/>
+                            <field name="d_change3"/>
+                            <field name="d_change2"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

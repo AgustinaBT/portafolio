@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_deposit_settlement_wizard_form" model="ir.ui.view">
+        <field name="name">deposit.settlement.wizard.form</field>
+        <field name="model">deposit.settlement.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Liquidar Artículos de Depósito">
+                <group>
+                    <field name="partner_id"/>
+                </group>
+                <group string="Artículos Vendidos Pendientes de Pago">
+                    <field name="product_line_ids" nolabel="1">
+                        <list create="0" delete="0">
+                            <field name="name"/>
+                            <field name="tasacion_inicial" string="Tasación Original"/>
+                            <field name="coste_actual_proveedor" string="A Pagar Hoy"/>
+                            <field name="estado_venta" widget="badge"/>
+                        </list>
+                    </field>
+                </group>
+                <footer>
+                    <button name="action_create_settlement_invoice" 
+                            string="Generar Auto-Factura" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_deposit_settlement_wizard" model="ir.actions.act_window">
+        <field name="name">Generar Liquidación Depósito</field>
+        <field name="res_model">deposit.settlement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_deposit_settlement"
+              name="Liquidar Depósitos"
+              parent="stock.menu_stock_warehouse_mgmt" 
+              action="action_deposit_settlement_wizard"
+              sequence="50"/>
+</odoo>

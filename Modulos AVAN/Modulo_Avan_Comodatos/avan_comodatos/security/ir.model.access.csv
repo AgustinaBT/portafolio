@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_avan_comodato_user,avan.comodato.user,model_avan_comodato,base.group_user,1,1,1,1
+access_avan_comodato_line_user,avan.comodato.line.user,model_avan_comodato_line,base.group_user,1,1,1,1
+access_avan_despacho_wizard_user,avan.comodato.despacho.wizard.user,model_avan_comodato_despacho_wizard,base.group_user,1,1,1,1
+access_avan_despacho_line_user,avan.comodato.despacho.line.user,model_avan_comodato_despacho_line,base.group_user,1,1,1,1

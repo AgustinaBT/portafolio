@@ -1,0 +1,55 @@
+<odoo>
+    <record id="view_category_form_extended_additional_products" model="ir.ui.view">
+        <field name="name">product.category.form.extended.additional.products</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/> <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                 <notebook>
+
+                 
+                    <page string="Productos (Como Categoría Adicional)">
+                        <field name="m2m_product_template_ids">
+                            <list> <field name="name"/>
+                                <field name="default_code"/>
+                                <field name="categ_id" string="Categoría Principal"/> </list>
+                        </field>
+                    </page>
+
+                    <page string="Descripción corta">
+                     <field name="short_description_category" widget="html" placeholder="Descripción corta de la categoría"/>
+                    </page>
+
+                    <page string="Descripción Larga">
+                     <field name="description_category" widget="html" placeholder="Descripción Larga de la categoría"/>
+                    </page>
+
+                    <page string="Imágenes Miniatura">
+                    <group>
+                        <group>
+                            <field name="imagen_miniatura" widget="image" string="Miniatura de la Categoría"/>
+                        </group>
+                        <group>
+                            <field name="imagen_miniatura_menu" widget="image" string="Miniatura del Menú"/>
+                        </group>
+                    </group>
+                </page>
+
+
+
+                </notebook>
+            </xpath>
+            </field>
+    </record>
+
+     <record id="view_category_form_add_cover_image" model="ir.ui.view">
+        <field name="name">product.category.form.add.cover.image</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <field name="imagen_portada" widget="image" class="oe_avatar"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

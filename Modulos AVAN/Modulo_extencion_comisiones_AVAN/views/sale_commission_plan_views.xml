@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sale_commission_plan_view_form_inherit_avan" model="ir.ui.view">
+            <field name="name">sale.commission.plan.view.form.inherit.avan</field>
+            <field name="model">sale.commission.plan</field>
+            <field name="inherit_id" ref="sale_commission.sale_commission_plan_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Agregar el campo Cliente en la tabla de logros justo después del producto -->
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="partner_id_domain" invisible="1"/>
+                    <field name="partner_id" domain="partner_id_domain" optional="show" options="{'no_create_edit': False}"/>
+                </xpath>
+
+
+                <!-- Ocultar la solapa por defecto de Vendedores cuando el tipo sea Distribuidor o Rep. Técnico -->
+                <xpath expr="//field[@name='user_ids']/ancestor::page" position="attributes">
+                    <attribute name="invisible">type in ('distributor', 'tech_rep') or user_type in ('distributor', 'tech_rep')</attribute>
+                </xpath>
+
+                <!-- Agregar solapas especificas para Distribuidores y Representantes Técnicos con la tabla filtrada y campos de fechas -->
+                <xpath expr="//field[@name='user_ids']/ancestor::page" position="after">
+                    <page string="Distribuidores" name="user_ids_distributor" invisible="type != 'distributor' and user_type != 'distributor'">
+                        <field name="user_ids" options="{'no_create_edit': False}">
+                            <list editable="bottom">
+                                <field name="partner_id" string="Distribuidor" domain="[('is_distributor', '=', True)]" required="1"/>
+                                <field name="date_from" optional="show"/>
+                                <field name="date_to" optional="show"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Representantes Técnicos" name="user_ids_tech_rep" invisible="type != 'tech_rep' and user_type != 'tech_rep'">
+                        <field name="user_ids" options="{'no_create_edit': False}">
+                            <list editable="bottom">
+                                <field name="partner_id" string="Representante Técnico" domain="[('is_tech_rep', '=', True)]" required="1"/>
+                                <field name="date_from" optional="show"/>
+                                <field name="date_to" optional="show"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+
+
+
+
+            </field>
+        </record>
+    </data>
+</odoo>

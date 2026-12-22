@@ -1,0 +1,76 @@
+<odoo>
+    <record id="view_product_brand_list" model="ir.ui.view"> <field name="name">product.brand.list</field> <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <list string="Marcas de Producto"> <field name="name"/>
+                <field name="products_count" string="Productos"/>
+            </list> </field>
+    </record>
+
+    <record id="view_product_brand_form" model="ir.ui.view">
+        <field name="name">product.brand.form</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <form string="Marca de Producto">
+                <sheet>
+                    <field name="logo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. Apple"/></h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Descripción de la marca..."/>
+                    </group>
+                    <notebook>
+                        <page string="Productos" name="products">
+                            <field name="product_ids" readonly="1">
+                                <list> <field name="name"/>
+                                    <field name="default_code"/>
+                                    <field name="categ_id"/>
+                                </list> </field>
+                        </page>
+
+                        <page string="SEO Marcas">
+                          <group>
+                             <field name="meta_title" placeholder="Escribir meta descripción, máximo 60 caracteres..."/>
+                             <field name="meta_description" placeholder="Escribir meta descripción, máximo 160 caracteres..."/>
+                          </group>
+                        </page>
+
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_product_brand_search" model="ir.ui.view">
+        <field name="name">product.brand.search</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Marcas">
+                <field name="name" string="Nombre"/>
+                <field name="description" string="Descripción"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_product_brand_list" model="ir.actions.act_window">
+        <field name="name">Marcas de Producto</field>
+        <field name="res_model">product.brand</field>
+        <field name="view_mode">list,form</field> <field name="search_view_id" ref="view_product_brand_search"/>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Crea una nueva marca de producto.
+          </p><p>
+            Organiza tus productos por marcas para una mejor gestión y visibilidad.
+          </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_product_brand_config"
+        name="Marcas de Producto"
+        parent="sale.menu_sale_config"
+        action="action_product_brand_list"
+        sequence="10"/>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_document_inherit_expiration" inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[@name='div_origin']" position="after">
+            <div t-if="o.expiration_date" class="col-auto" name="div_expiration_date">
+                <strong>Fecha de Vencimiento:</strong>
+                <p t-field="o.expiration_date" t-options='{"widget": "date"}'/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

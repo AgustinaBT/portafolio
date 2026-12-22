@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_brand_user,product.brand access for user,model_product_brand,base.group_user,1,1,1,1
+access_product_brand_manager,product.brand access for manager,model_product_brand,sales_team.group_sale_manager,1,1,1,1
+access_my_model_temp,product.template access for my model,model_product_template,base.group_user,1,1,1,0
+access_product_meta_keyword,product.meta.keyword access,model_product_meta_keyword,base.group_user,1,1,1,1
+access_product_image_user,product.image access for user,model_product_image,base.group_user,1,1,1,1
+access_product_attachment_user,product.attachment.user,model_product_attachment,base.group_user,1,1,1,1
+access_product_feature,product.feature.access,model_product_feature,base.group_user,1,1,1,1
+access_product_feature_value,product.feature.value.access,model_product_feature_value,base.group_user,1,1,1,1
+access_product_template_feature_line,product.template.feature.line.access,model_product_template_feature_line,base.group_user,1,1,1,1

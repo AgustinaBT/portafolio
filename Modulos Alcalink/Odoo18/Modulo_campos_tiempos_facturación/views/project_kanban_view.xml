@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_kanban_view_inherit_custom_metrics" model="ir.ui.view">
+        <field name="name">project.project.kanban.inherit.metrics</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[hasclass('o_project_kanban_main')]" position="before">
+                <field name="imagen_portada" widget="image" class="o_kanban_image_fill_top"/>
+            </xpath>
+
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <div class="mt-2 pt-2 border-top">
+                    <h5 class="mb-2"><strong>Datos este mes:</strong></h5>
+
+                    <div class="row fw-bold">
+                        <div class="col-7"><span>Facturado:</span></div>
+                        <div class="col-5 text-end"><field name="monto_facturado_mes" widget="monetary" options="{'currency_field': 'currency_id'}"/></div>
+                    </div>
+                    <div class="row mt-1 fw-bold">
+                        <div class="col-7"><span>H. Disponibles:</span></div>
+                        <div class="col-5 text-end"><field name="horas_disponibles_mes"/></div>
+                    </div>
+                    <div class="row mt-1 fw-bold">
+                        <div class="col-7"><span>H. Imputadas:</span></div>
+                        <div class="col-5 text-end"><field name="tiempo_imputado_mes"/></div>
+                    </div>
+                    <div class="row mt-1 fw-bold">
+                        <div class="col-7"><span>H. Restantes:</span></div>
+                        <div class="col-5 text-end">
+                            <span t-att-class="record.horas_restantes.raw_value &lt; 0 and 'text-danger' or record.horas_restantes.raw_value &lt;= 5 and 'text-warning' or 'text-success'">
+                                <field name="horas_restantes"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            
+        </field>
+    </record>
+
+</odoo>

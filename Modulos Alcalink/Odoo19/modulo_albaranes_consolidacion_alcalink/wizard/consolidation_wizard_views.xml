@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_consolidation_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.consolidation.wizard.form</field>
+        <field name="model">sale.order.consolidation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Consolidar Pedidos">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="warehouse_id"/>
+                        </group>
+                    </group>
+                    
+                    <separator string="Herramientas de Selección Rápida"/>
+                    <div class="alert alert-info py-1 mb-2" role="alert" style="font-size: 0.9em;">
+                        Selecciona un pedido para marcar/desmarcar sus líneas.
+                    </div>
+                    
+                    <group>
+                        <field name="mass_order_id" 
+                               options="{'no_create': True, 'no_open': True}"
+                               placeholder="Elige un pedido..."/>
+                        <field name="available_order_ids" invisible="1"/>
+                    </group>
+                    
+                    <div class="row mb-3" style="padding-left: 100px;">
+                        <div class="col-6">
+                            <button name="action_mass_select" 
+                                    type="object" 
+                                    string="✅ Marcar Todo" 
+                                    class="btn-success w-100 btn-sm"/>
+                        </div>
+                        <div class="col-6">
+                            <button name="action_mass_deselect" 
+                                    type="object" 
+                                    string="❌ Desmarcar Todo" 
+                                    class="btn-warning w-100 btn-sm"/>
+                        </div>
+                    </div>
+
+                    <notebook>
+                        <page string="Líneas a Consolidar">
+                            
+                            <div class="p-3">
+                                
+                                <div style="max-height: 50vh; overflow-y: auto;">
+                                    
+                                    <field name="line_ids">
+                                        <list editable="bottom" create="0" delete="0" default_order="order_id">
+                                            <field name="line_number" readonly="1" force_save="1" width="30px"/>
+                                            
+                                            <field name="to_process" widget="boolean_toggle"/>
+                                            <field name="order_id" readonly="1" force_save="1"/>
+                                            <field name="product_id" readonly="1" force_save="1"/>
+                                            <field name="qty_demand" optional="show" readonly="1" force_save="1"/>
+                                            <field name="qty_already_delivered" optional="show" readonly="1" force_save="1"/>
+                                            
+                                            <field name="qty_to_consolidate" 
+                                                   decoration-success="qty_to_consolidate &gt; 0"
+                                                   decoration-bf="1"
+                                                   sum="Total a Enviar"/> 
+                                                   
+                                            <field name="product_uom_id" readonly="1" force_save="1"/>
+                                            <field name="sale_line_id" column_invisible="True"/> 
+                                        </list>
+                                    </field>
+                                    
+                                </div>
+                            </div>
+                            
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <footer>
+                    <button string="Crear Albarán" name="action_create_picking" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

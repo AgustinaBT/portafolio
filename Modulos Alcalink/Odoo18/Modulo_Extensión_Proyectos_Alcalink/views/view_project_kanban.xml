@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_project_kanban_with_project_type" model="ir.ui.view">
+            <field name="name">project.project.kanban</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.view_project_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[contains(@class, 'o_project_kanban_main')]" position="after">
+                    <div class="px-3 mb-2">
+                        
+                        <div class="mt-2">
+                            <span style="color:#1893CF; font-weight: bold;">Horas invertidas: </span>
+                            <field name="effective_hours"/>
+                        </div>
+
+                        <div>
+                            <span style="color:#1893CF; font-weight: bold;">Tipo de proyecto: </span>
+                            <field name="project_type"/>
+                        </div>
+
+                        <div t-if="record.last_invoice_id.value" class="mt-2">
+                           <span style="color:#1893CF; font-weight: bold;">Última Factura: </span>
+                           <field name="last_invoice_id" readonly="1"/> (<field name="last_invoice_payment_state" readonly="1"/>)
+                        </div>
+                        
+                        <div t-if="record.invoice_summary.value" class="mt-2">
+                           <span style="color:#1893CF; font-weight: bold;">Resumen Facturas: </span>
+                           <field name="invoice_summary" readonly="1"/>
+                        </div>
+                        
+                        <div class="mt-2">
+                            <span style="color:#1893CF; font-weight: bold;">Miembros del proyecto:</span>
+                            <field name="empleados_del_proyecto" widget="many2many_tags"/>
+                        </div>
+                        
+                        <div class="mt-2 d-flex justify-content-end">
+                            <div role="menuitem" class="o_group_project_manager o_form_button_edit"
+                                groups="project.group_project_manager" style="background-color: #3eacd3; padding: 5px; border-radius: 15px; width: 90px;">
+                                <a class="dropdown-item btn btn-block" role="menuitem" type="open" style="background-color: #3eacd3; color: white; border-radius: 15px; width: 70px;">
+                                    <i class="fa fa-arrow-right" style="margin-right: 5px;"></i> Proyecto
+                                </a>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

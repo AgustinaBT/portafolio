@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_view_form_inherit_distribute_hours" model="ir.ui.view">
+        <field name="name">project.task.view.form.inherit.distribute.hours</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="hr_timesheet.view_task_form2_inherited"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='timesheet_ids']/list/field[@name='name']" position="after">
+                <field name="target_project_ids"
+                       string="Proyectos de Destino"
+                       widget="many2many_tags"
+                       options="{'no_create_edit': True}"
+                       placeholder="Seleccionar proyectos..."
+                       domain="[('allow_timesheets', '=', True)]"
+                       />
+            </xpath>
+
+            <xpath expr="//page[@name='page_timesheets']/group" position="before">
+                 <div class="oe_button_box" name="button_box">
+                    <button name="action_distribute_timesheets"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-share-alt"
+                            help="Reparte las horas a los proyectos de destino, dividiendo el tiempo y creando las tareas si es necesario."
+                            groups="hr_timesheet.group_hr_timesheet_user"
+                            confirm="¿Estás seguro de que deseas distribuir las horas a los proyectos seleccionados? Esta acción dividirá y moverá los partes de horas.">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Dividir</span>
+                            <span class="o_stat_text">Tiempos</span>
+                        </div>
+                    </button>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

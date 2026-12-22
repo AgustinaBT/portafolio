@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_expense_tag_user,hr.expense.tag.user,model_hr_expense_tag,base.group_user,1,1,1,1
+access_hr_expense_breakdown_line_user,hr.expense.breakdown.line.user,model_hr_expense_breakdown_line,base.group_user,1,1,1,1
+access_hr_expense_breakdown_concept_user,hr.expense.breakdown.concept.user,model_hr_expense_breakdown_concept,base.group_user,1,1,1,1

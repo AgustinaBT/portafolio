@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_delivery_print_format" model="ir.actions.act_window">
+            <field name="name">Formatos de Impresión</field>
+            <field name="res_model">delivery.print.format</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="view_delivery_print_format_form" model="ir.ui.view">
+            <field name="name">delivery.print.format.form</field>
+            <field name="model">delivery.print.format</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Ej: Factura Pre-impresa"/></h1>
+                        </div>
+                        <group>
+                            <group string="Configuración">
+                                <field name="price_type" widget="radio"/>
+                                <field name="layout_type" widget="radio"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_partner_form_inherit_delivery_format" model="ir.ui.view">
+            <field name="name">res.partner.form.delivery.format</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='sales_purchases']//field[@name='property_payment_term_id']" position="after">
+                    <field name="delivery_format_id"/>
+                    <field name="invoice_format_id"/> </xpath>
+            </field>
+        </record>
+
+        <record id="view_picking_form_inherit_format" model="ir.ui.view">
+            <field name="name">stock.picking.form.format</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="delivery_format_id" options="{'no_create': True}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem id="menu_delivery_print_format"
+                  parent="stock.menu_stock_config_settings"
+                  action="action_delivery_print_format"
+                  sequence="50"/>
+    </data>
+</odoo>

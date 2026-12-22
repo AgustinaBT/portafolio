@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_alcalink" model="ir.ui.view">
+        <field name="name">crm.lead.form.alcalink</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//notebook" position="inside">
+                <page string="CRM Antiguo" name="alcalink_legacy">
+                    <group>
+                        <group string="Identificación Principal">
+                            <field name="key_legacy"/> <field name="created_at_legacy"/> <field name="k_company"/> <field name="owner_key"/> </group>
+
+                        <group string="Económico">
+                            <field name="amount_eur_text"/>
+                            <field name="amount_consolidated_legacy"/>
+                            <field name="amount_weighted_legacy"/>
+                            <field name="rebate_percent" widget="percentage"/>
+                            <field name="margin_percent" widget="percentage"/>
+                            
+                            <field name="expected_revenue" string="Ingreso Estimado (Odoo)" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Fechas Clave">
+                            <field name="date_offer"/>
+                            <field name="date_negotiation"/>
+                            <field name="date_finished_legacy"/>
+                            <field name="date_state_changed_legacy"/>
+                            <field name="used_at"/>
+                            <field name="d_change3"/>
+                            <field name="d_change2"/>
+                        </group>
+
+                        <group string="Clasificación y Otros">
+                            <field name="reference_legacy"/>
+                            <field name="ad_content"/>
+                            <field name="competitors_text"/>
+                            <field name="invoice_config"/>
+                            <field name="k_opportunity3"/>
+                            <field name="reason_custom"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

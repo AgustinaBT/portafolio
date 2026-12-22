@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="concept_night_install" model="hr.expense.breakdown.concept">
+            <field name="name">Noche de Instalación</field>
+            <field name="code">NIGHT_INSTALL</field>
+        </record>
+        <record id="concept_late_arrival" model="hr.expense.breakdown.concept">
+            <field name="name">Llegada Tarde</field>
+            <field name="code">LATE_ARRIVAL</field>
+        </record>
+        <record id="concept_late_arrival_install" model="hr.expense.breakdown.concept">
+            <field name="name">Llegada Tarde en Instalación</field>
+            <field name="code">LATE_ARRIVAL_INSTALL</field>
+        </record>
+        <record id="concept_tolls" model="hr.expense.breakdown.concept">
+            <field name="name">Peajes</field>
+            <field name="code">TOLLS</field>
+        </record>
+        <record id="concept_other" model="hr.expense.breakdown.concept">
+            <field name="name">Otros</field>
+            <field name="code">OTHER</field>
+        </record>
+    </data>
+</odoo>

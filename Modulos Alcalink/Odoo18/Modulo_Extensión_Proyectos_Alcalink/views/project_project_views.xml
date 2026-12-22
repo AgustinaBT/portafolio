@@ -1,0 +1,42 @@
+<odoo>
+    <data>
+        <record id="view_project_form_with_responsible_department" model="ir.ui.view">
+            <field name="name">project.project.form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='label_tasks']" position="after">
+                    <field name="project_type" string="Tipo de Proyecto"/>
+                    <field name="create_date" readonly="1" string="Fecha de Creación"/>
+                    <field name="id" readonly="1" string="ID del Proyecto"/>
+                </xpath>
+
+                <xpath expr="//field[@name='tag_ids']" position="after">
+                    <field name="departamento_responsable" string="Departamento Responsable"/>
+                    <field name="departamentos_implicados" widget="many2many_tags" string="Departamentos Implicados"/>
+                    <field name="empleados_del_proyecto" widget="many2many_tags" string="Empleados del Proyecto"/>
+                     <field name="invoice_summary" readonly="1" string="Facturas Pagadas"/>
+                </xpath>
+                
+                <xpath expr="//field[@name='date_start']" position="after">
+                     <field name="precio_del_proyecto" string="Precio del Proyecto"/>
+                     <field name="effective_hours" widget="float_time" string="Tiempo Utilizado"/>
+                     
+                     <field name="tiempo_total_asignado_tareas" widget="float_time"/>
+
+                     <field name="remaining_hours" widget="float_time" string="Tiempo Restante"/>
+                </xpath>
+
+                <xpath expr="//page[1]" position="before">
+                    <page name="Internal_description" string="Descripción interna">
+                        <group>
+                            <field name="descripcion_interna"/>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

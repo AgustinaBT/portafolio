@@ -1,0 +1,85 @@
+<odoo>
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+         <!-- Botón en la barra superior -->
+              <!-- <xpath expr="//sheet" position="inside">
+                <button name="action_view_related_projects"
+                        string="Proyectos"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tasks" />
+            </xpath> -->
+
+
+
+               <!-- Ubicar el botón dentro del contenedor oe_button_box -->
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <button name="action_view_related_projects"
+                        string="Proyectos"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tasks" />
+            </xpath>
+
+
+              <!-- Inserta el campo justo después del campo "website" -->
+            <xpath expr="//field[@name='website']" position="after">
+                <field name="control_alcalink" widget="url" placeholder="ej. https://www.alcalink.com" />
+            </xpath>
+
+
+
+            <!-- Buscar la primera página para insertar las nuevas páginas -->
+            <xpath expr="//page" position="after">
+                <page name="web_information" string="Información de la Web">
+                    <group>
+                        <field name="cms"/>
+                        <field name="cms_version"/>
+                        <field name="number_of_orders"/>
+                        <field name="annual_sales"/>
+                        <field name="average_ticket"/>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- Nueva página adicional: Redes Sociales -->
+            <xpath expr="//page" position="after">
+                <page name="social_media" string="Redes Sociales">
+                    <group>
+                        <field name="instagram"/>
+                        <field name="facebook"/>
+                        <field name="tiktok"/>
+                        <field name="linkedin"/>
+                        <field name="youtube"/>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- Nueva página adicional: Información de la Empresa -->
+            <xpath expr="//page" position="after">
+                <page name="company_information" string="Información de la Empresa">
+                    <group>
+                        <field name="number_of_employees"/>
+                        <field name="annual_turnover" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        <field name="industry_type"/>
+                    </group>
+                </page>
+            </xpath>
+
+
+        </field>
+
+         
+                
+            
+
+    </record>
+
+    
+</odoo>
+
+

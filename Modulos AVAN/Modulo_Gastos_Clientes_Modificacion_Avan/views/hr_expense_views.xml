@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista Lista de Desglose de Adicionales -->
+        <record id="hr_expense_breakdown_line_view_list" model="ir.ui.view">
+            <field name="name">hr.expense.breakdown.line.list</field>
+            <field name="model">hr.expense.breakdown.line</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="concept_id" options="{'no_create_edit': False}"/>
+                    <field name="description"/>
+                    <field name="amount" widget="monetary" sum="Total"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista Lista para Conceptos de Adicionales -->
+        <record id="hr_expense_breakdown_concept_view_tree" model="ir.ui.view">
+            <field name="name">hr.expense.breakdown.concept.tree</field>
+            <field name="model">hr.expense.breakdown.concept</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Acción para Conceptos de Adicionales -->
+        <record id="action_hr_expense_breakdown_concept" model="ir.actions.act_window">
+            <field name="name">Conceptos de Adicionales / Viáticos</field>
+            <field name="res_model">hr.expense.breakdown.concept</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea un nuevo concepto para desglosar en los gastos.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menú en Gastos -> Configuración -->
+        <menuitem id="menu_hr_expense_breakdown_concept"
+                  name="Conceptos de Adicionales"
+                  parent="hr_expense.menu_hr_expense_configuration"
+                  action="action_hr_expense_breakdown_concept"
+                  sequence="30"/>
+
+        <!-- Vista Formulario de Gastos -->
+        <record id="hr_expense_view_form_inherit_client_cost" model="ir.ui.view">
+            <field name="name">hr.expense.view.form.inherit.client.cost</field>
+            <field name="model">hr.expense</field>
+            <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Permitir la edición del precio unitario independientemente de si el producto tiene costo asignado -->
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">state in ['approved', 'done', 'refused']</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+                <!-- Agregar el campo Cliente Asociado junto al producto/categoría -->
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="client_id" 
+                           options="{'no_create_edit': True, 'no_open': True}"
+                           placeholder="Seleccionar cliente para imputar costo..."/>
+                </xpath>
+                <!-- Agregar el campo Etiquetas debajo del campo manager_id -->
+                <xpath expr="//field[@name='manager_id']" position="after">
+                    <field name="tag_ids" 
+                           widget="many2many_tags" 
+                           options="{'color_field': 'color', 'no_create_edit': False}"
+                           placeholder="Etiquetas..."/>
+                </xpath>
+                <!-- Sección / Tabla de Desglose de Adicionales -->
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page string="Desglose de Adicionales / Viáticos" name="breakdown_lines">
+                            <field name="breakdown_line_ids"/>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="additional_amount_total" widget="monetary"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista Lista/Tree de Gastos -->
+        <record id="hr_expense_view_expenses_tree_inherit_client_cost" model="ir.ui.view">
+            <field name="name">hr.expense.view.expenses.tree.inherit.client.cost</field>
+            <field name="model">hr.expense</field>
+            <field name="inherit_id" ref="hr_expense.view_expenses_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date']" position="after">
+                    <field name="client_id" optional="show"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista de Búsqueda (Filtros y Agrupadores) -->
+        <record id="hr_expense_view_search_inherit_client_cost" model="ir.ui.view">
+            <field name="name">hr.expense.view.search.inherit.client.cost</field>
+            <field name="model">hr.expense</field>
+            <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="tag_ids" string="Etiquetas" filter_domain="[('tag_ids.name', 'ilike', self)]"/>
+                </xpath>
+                <xpath expr="//group" position="inside">
+                    <filter string="Cliente" name="group_by_client" context="{'group_by': 'client_id'}"/>
+                    <filter string="Etiquetas" name="group_by_tag" context="{'group_by': 'tag_ids'}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

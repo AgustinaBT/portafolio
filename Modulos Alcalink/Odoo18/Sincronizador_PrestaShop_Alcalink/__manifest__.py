@@ -1,0 +1,26 @@
+{
+    'name': 'Extensión Ventas - Sincronizador PrestaShop - Alcalink',
+    'version': '1.1',
+    'summary': 'Extiende el modelo de productos de ventas con campos similares a PrestaShop y añade gestión de Marcas.',
+    'category': 'Sales/Sales',
+    'author': 'Alcalink',
+    'depends': [
+        'base',
+        'sale_management',
+        'product',
+        'stock',
+        'sale',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/product_characteristic_views.xml',
+        'views/product_brand_views.xml',
+        'views/product_template_views.xml',
+        'views/product_category_views.xml',
+        'views/product_product_views.xml',
+        'views/product_attachment_views.xml',
+    ],
+    'installable': True,
+    'application': False,
+    'license': 'LGPL-3',
+}

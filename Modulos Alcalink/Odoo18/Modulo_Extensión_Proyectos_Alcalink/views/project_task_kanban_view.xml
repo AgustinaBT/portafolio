@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_task_kanban_with_summary" model="ir.ui.view">
+            <field name="name">project.task.kanban.with.summary</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']/.." position="after">
+                    <div class="mt-1">
+                        <field name="descripcion_resumida" class="text-muted"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

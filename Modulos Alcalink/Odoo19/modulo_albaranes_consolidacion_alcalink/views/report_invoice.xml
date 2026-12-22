@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_invoice_document_inherit_format" inherit_id="account.report_invoice_document">
+            
+            <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+                <attribute name="t-call">{{ 'web.basic_layout' if (o.invoice_format_id and o.invoice_format_id.layout_type == 'pre_printed') else 'web.external_layout' }}</attribute>
+            </xpath>
+
+            <xpath expr="//th[@name='th_priceunit']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+            <xpath expr="//td[@name='td_price_unit']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+
+            <xpath expr="//th[@name='th_subtotal']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+            <xpath expr="//td[@name='td_subtotal']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+
+            <xpath expr="//div[@id='total']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+
+            <xpath expr="//th[@name='th_taxes']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+            <xpath expr="//td[@name='td_taxes']" position="attributes">
+                <attribute name="t-if">not (o.invoice_format_id and o.invoice_format_id.price_type == 'non_valued')</attribute>
+            </xpath>
+
+        </template>
+    </data>
+</odoo>

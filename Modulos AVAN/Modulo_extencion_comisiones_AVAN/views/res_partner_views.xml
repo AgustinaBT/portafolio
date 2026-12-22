@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_partner_form_inherit_commission_avan" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.commission.avan</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <!-- Botón inteligente para ver contactos asignados (Vendedor, Distribuidor o Rep. Técnico) -->
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_assigned_partners"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-users"
+                            invisible="assigned_partner_count == 0">
+                        <field name="assigned_partner_count" widget="statinfo" string="Contactos Asignados"/>
+                    </button>
+                </xpath>
+
+                <!-- Checkboxes para definir si es Distribuidor o Representante Técnico -->
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <div class="o_row" groups="sales_team.group_sale_salesman">
+                        <field name="is_distributor"/>
+                        <label for="is_distributor" string="Es Distribuidor"/>
+                        <field name="is_tech_rep" class="ms-3"/>
+                        <label for="is_tech_rep" string="Es Rep. Técnico"/>
+                    </div>
+                </xpath>
+
+                <!-- Asignación de Distribuidor y Representante Técnico en la solapa de Ventas y Compras -->
+                <xpath expr="//group[@name='sale']" position="inside">
+                    <field name="distributor_id" options="{'no_create_edit': False}"/>
+                    <field name="tech_rep_id" options="{'no_create_edit': False}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
